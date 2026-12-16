@@ -45,7 +45,7 @@
 /ip service set ssh address=10.10.99.0/24
 
 # ==== users ====
-/user add name=netadmin group=full password="Lab-ChangeMe-2026" comment="lab admin, change password"
+/user add name=netadmin group=full password="CHANGEME" comment="lab admin, change password"
 
 # ==== firewall: input ====
 /ip firewall filter add chain=input action=accept connection-state=established,related comment="established, related"

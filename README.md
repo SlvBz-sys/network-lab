@@ -111,7 +111,7 @@ R2 ether2 / ether3 / ether4 -- хосты VLAN 10 / 20 / MGMT (опционал�
 
 Если загрузить файл некуда, вставьте его содержимое в консоль GNS3 — результат тот же.
 
-6. Повторите шаг 5 для R2 с [r2-access.rsc](./configs/r2-access.rsc). После импорта смените пароли: `/user set admin password=...` и пароль netadmin (в конфиге заглушка `Lab-ChangeMe-2026`).
+6. Повторите шаг 5 для R2 с [r2-access.rsc](./configs/r2-access.rsc). После импорта смените пароли: `/user set admin password=...` и пароль netadmin (в конфиге заглушка `CHANGEME` — обязательно замените её после импорта).
 
 7. Настройте бэкап. Скрипт ходит по SSH-ключу: загрузите публичный ключ на роутеры через WinBox → Files и импортируйте его командой `/user ssh-keys import public-key-file=id_ed25519.pub user=netadmin`. Запускайте [backup-export.sh](./scripts/backup-export.sh) с машины в VLAN 99, сервисы SSH/WinBox ограничены этой подсетью:
 
@@ -188,6 +188,14 @@ ping 10.10.10.10   # хост VLAN 10, должен истечь по тайма
 - Мониторинг: syslog, Netwatch, Zabbix.
 - Автотесты через RouterOS API (librouteros) или Ansible.
 - Расписание бэкапов: cron + [backup-export.sh](./scripts/backup-export.sh).
+
+## Дополнительные материалы
+
+- [Лабораторные сценарии](docs/labs.md) — VLAN, изоляция гостей,
+  DHCP/DNS, firewall, QoS, SNMP, резервное копирование.
+- [Эксплуатация и типовые операции](docs/operations.md) — проверка
+  состояния, бэкапы, гигиена, диагностика.
+- [Адресный план](docs/addressing.md) — вся адресация стенда.
 
 ## Лицензия
 
